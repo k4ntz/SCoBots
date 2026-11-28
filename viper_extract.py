@@ -109,7 +109,7 @@ def main():
     
     if len(checkpoint_options) == 4:
         print("unpruned")
-    elif len(checkpoint_options) == 5:
+    elif len(checkpoint_options) >= 5:  # C·D 처럼 이름 뒤에 _C-mix 등이 붙어도 pruned 로 인식
         print("pruned")
         prune = True
         if checkpoint_options[-1] == "pr-ext-abl":
@@ -150,7 +150,7 @@ def main():
 
 
     # Original SB3 Model Eval and Trainset Generation
-    model = PPO.load(model_path, device="cuda:0")
+    model = PPO.load(model_path, device="cpu")  # [CHANGE #3] GPU 없음 → cpu (원본 "cuda:0")
     sb3_model_wrapped = SB3Model(model=model)
     dummy_vecenv = DummyVecEnv([lambda :  env])
     vec_env = VecNormalize.load(vecnorm_path, dummy_vecenv)
